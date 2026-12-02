@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AoC.Solutions</RootNamespace>
+    <AssemblyName>aoc</AssemblyName>
+    <UserSecretsId>advent-of-code-2026</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AoC.Core/AoC.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="AoC.Core" />
+    <Using Include="AoC.Core.Parsing" />
+  </ItemGroup>
+</Project>
