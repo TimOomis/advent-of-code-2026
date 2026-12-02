@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+## Advent of Code
+# AoC asks that puzzle inputs (and puzzle text) are not published.
+inputs/**
+!inputs/.gitkeep
+BenchmarkDotNet.Artifacts/
