@@ -1,17 +1,23 @@
 namespace AoC.Tests.Days;
 
-/// <summary>
-/// Paste the puzzle example into inputs/2026/day02.example.txt and fill in the expected answers.
-/// Tests are skipped while the expected answer is empty or the part still returns Todo.
-/// </summary>
+/// <remarks>
+/// Went with separate inputs on day 2 given different examples across parts.
+/// </remarks>
 public sealed class Day02Tests
 {
-    private const string PartOneExpected = "";
-    private const string PartTwoExpected = "";
+    [Theory]
+    [InlineData("obbvb", "16")]
+    [InlineData("roygbv", "11")]
+    [InlineData("vbgyor", "30")]
+    [InlineData("vvvvvv", "35")]
+    public void PartOne_Examples(string program, string expected) =>
+        Example.Check<Day02>(1, expected, program);
 
-    [Fact]
-    public void PartOne_Example() => Example.Check<Day02>(1, PartOneExpected);
-
-    [Fact]
-    public void PartTwo_Example() => Example.Check<Day02>(2, PartTwoExpected);
+    [Theory]
+    [InlineData("rybryb", "32")]
+    [InlineData("vrvbvg", "33")]
+    [InlineData("groovyyoyo", "55")]
+    [InlineData("roygbvroygbvroygbv", "103")]
+    public void PartTwo_Examples(string program, string expected) =>
+        Example.Check<Day02>(2, expected, program);
 }
