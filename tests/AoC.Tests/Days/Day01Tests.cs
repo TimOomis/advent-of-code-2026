@@ -6,8 +6,8 @@ namespace AoC.Tests.Days;
 /// </summary>
 public sealed class Day01Tests
 {
-    private const string PartOneExpected = "";
-    private const string PartTwoExpected = "";
+    private const string PartOneExpected = "186276";
+    private const string PartTwoExpected = "193050";
 
     [Fact]
     public void PartOne_Example() => Example.Check<Day01>(1, PartOneExpected);
