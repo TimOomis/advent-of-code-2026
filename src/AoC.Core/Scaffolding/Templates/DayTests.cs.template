@@ -6,12 +6,12 @@ namespace AoC.Tests.Days;
 /// </summary>
 public sealed class Day{{DAY}}Tests
 {
-    private const string PartOneExpected = "";
-    private const string PartTwoExpected = "";
+	private const string PartOneExpected = "";
+	private const string PartTwoExpected = "";
 
-    [Fact]
-    public void PartOne_Example() => Example.Check<Day{{DAY}}>(1, PartOneExpected);
+	[Fact]
+	public void PartOne_Example() => Example.Check<Day{{DAY}}>(1, PartOneExpected);
 
-    [Fact]
-    public void PartTwo_Example() => Example.Check<Day{{DAY}}>(2, PartTwoExpected);
+	[Fact]
+	public void PartTwo_Example() => Example.Check<Day{{DAY}}>(2, PartTwoExpected);
 }

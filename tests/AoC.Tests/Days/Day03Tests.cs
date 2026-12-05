@@ -6,202 +6,202 @@ namespace AoC.Tests.Days;
 /// </summary>
 public sealed class Day03Tests
 {
-    [Theory, MemberData(nameof(PartOneExamples))]
-    public void PartOne_Example(string map, int expectedSquareCount) => Example.Check<Day03>(1, expectedSquareCount.ToString(), map);
+	[Theory, MemberData(nameof(PartOneExamples))]
+	public void PartOne_Example(string map, int expectedSquareCount) => Example.Check<Day03>(1, expectedSquareCount.ToString(), map);
 
-    [Theory, MemberData(nameof(PartTwoExamples))]
-    public void PartTwo_Example(string map, int expectedSquareCount) => Example.Check<Day03>(2, expectedSquareCount.ToString(), map);
+	[Theory, MemberData(nameof(PartTwoExamples))]
+	public void PartTwo_Example(string map, int expectedSquareCount) => Example.Check<Day03>(2, expectedSquareCount.ToString(), map);
 
-    public static TheoryData<string, int> PartTwoExamples() => new()
-    {
-        // One square each
-        {
-            """
-            #...#
-            .....
-            .....
-            .....
-            #...#
-            """, 1
-        },
-        {
-            """
-            .#...
-            ....#
-            .....
-            #....
-            ...#.
-            """, 1
-        },
-        {
-            """
-            ..#..
-            .....
-            #...#
-            .....
-            ..#..
-            """, 1
-        },
-        {
-            """
-            ....#..
-            .......
-            #......
-            .......
-            ......#
-            .......
-            ..#....
-            """, 1
-        },
+	public static TheoryData<string, int> PartTwoExamples() => new()
+	{
+		// One square each
+		{
+			"""
+			#...#
+			.....
+			.....
+			.....
+			#...#
+			""", 1
+		},
+		{
+			"""
+			.#...
+			....#
+			.....
+			#....
+			...#.
+			""", 1
+		},
+		{
+			"""
+			..#..
+			.....
+			#...#
+			.....
+			..#..
+			""", 1
+		},
+		{
+			"""
+			....#..
+			.......
+			#......
+			.......
+			......#
+			.......
+			..#....
+			""", 1
+		},
 
-        // Six squares each (four small, one medium, one large)
-        {
-            """
-            #..#..#
-            .......
-            .......
-            #..#..#
-            .......
-            .......
-            #..#..#
-            """, 6
-        },
-        {
-            """
-            ..#....
-            ....#..
-            .#....#
-            ...#...
-            #....#.
-            ..#....
-            ....#..
-            """, 6
-        },
+		// Six squares each (four small, one medium, one large)
+		{
+			"""
+			#..#..#
+			.......
+			.......
+			#..#..#
+			.......
+			.......
+			#..#..#
+			""", 6
+		},
+		{
+			"""
+			..#....
+			....#..
+			.#....#
+			...#...
+			#....#.
+			..#....
+			....#..
+			""", 6
+		},
 
-        // Five squares
-        {
-            """
-            #.###
-            .##.#
-            ##.##
-            .#.#.
-            .##.#
-            """, 5
-        },
+		// Five squares
+		{
+			"""
+			#.###
+			.##.#
+			##.##
+			.#.#.
+			.##.#
+			""", 5
+		},
 
-        // Full 7x7 grid
-        {
-            """
-            #######
-            #######
-            #######
-            #######
-            #######
-            #######
-            #######
-            """, 196
-        },
-    };
+		// Full 7x7 grid
+		{
+			"""
+			#######
+			#######
+			#######
+			#######
+			#######
+			#######
+			#######
+			""", 196
+		},
+	};
 
-    public static TheoryData<string, int> PartOneExamples() => new()
-    {
-        // One square each
-        {
-            """
-            #...#
-            .....
-            .....
-            .....
-            #...#
-            """, 1
-        },
-        {
-            """
-            .#..#
-            .....
-            .....
-            .#..#
-            .....
-            """, 1
-        },
-        {
-            """
-            .....
-            .....
-            .##..
-            .##..
-            .....
-            """, 1
-        },
-        {
-            """
-            #.###
-            .##.#
-            ##.##
-            .#.#.
-            .##.#
-            """, 1
-        },
+	public static TheoryData<string, int> PartOneExamples() => new()
+	{
+		// One square each
+		{
+			"""
+			#...#
+			.....
+			.....
+			.....
+			#...#
+			""", 1
+		},
+		{
+			"""
+			.#..#
+			.....
+			.....
+			.#..#
+			.....
+			""", 1
+		},
+		{
+			"""
+			.....
+			.....
+			.##..
+			.##..
+			.....
+			""", 1
+		},
+		{
+			"""
+			#.###
+			.##.#
+			##.##
+			.#.#.
+			.##.#
+			""", 1
+		},
 
-        // Two squares each
-        {
-            """
-            #..#
-            .##.
-            .##.
-            #..#
-            """, 2
-        },
-        {
-            """
-            #...#
-            .....
-            ..#.#
-            .....
-            #.#.#
-            """, 2
-        },
-        {
-            """
-            #...#..
-            .......
-            ..#...#
-            .......
-            #...#..
-            .......
-            ..#...#
-            """, 2
-        },
-        {
-            """
-            .##..
-            .##.#
-            .....
-            #.##.
-            ..##.
-            """, 2
-        },
+		// Two squares each
+		{
+			"""
+			#..#
+			.##.
+			.##.
+			#..#
+			""", 2
+		},
+		{
+			"""
+			#...#
+			.....
+			..#.#
+			.....
+			#.#.#
+			""", 2
+		},
+		{
+			"""
+			#...#..
+			.......
+			..#...#
+			.......
+			#...#..
+			.......
+			..#...#
+			""", 2
+		},
+		{
+			"""
+			.##..
+			.##.#
+			.....
+			#.##.
+			..##.
+			""", 2
+		},
 
-        // Four small, one large
-        {
-            """
-            #.#.#
-            .....
-            #.#.#
-            .....
-            #.#.#
-            """, 5
-        },
+		// Four small, one large
+		{
+			"""
+			#.#.#
+			.....
+			#.#.#
+			.....
+			#.#.#
+			""", 5
+		},
 
-        // Full 5x5 grid
-        {
-            """
-            #####
-            #####
-            #####
-            #####
-            #####
-            """, 30
-        },
-    };
+		// Full 5x5 grid
+		{
+			"""
+			#####
+			#####
+			#####
+			#####
+			#####
+			""", 30
+		},
+	};
 }

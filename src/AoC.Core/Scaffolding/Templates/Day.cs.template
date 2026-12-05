@@ -3,17 +3,17 @@ namespace AoC.Solutions.Days;
 /// <summary>https://adventofcode.com/{{YEAR}}/day/{{DAYNUM}}</summary>
 public sealed class Day{{DAY}} : Solution
 {
-    public override string Title => "";
+	public override string Title => "";
 
-    public override object PartOne(PuzzleInput input)
-    {
-        var lines = input.Lines;
+	public override object PartOne(PuzzleInput input)
+	{
+		var lines = input.Lines;
 
-        return Todo;
-    }
+		return Todo;
+	}
 
-    public override object PartTwo(PuzzleInput input)
-    {
-        return Todo;
-    }
+	public override object PartTwo(PuzzleInput input)
+	{
+		return Todo;
+	}
 }
