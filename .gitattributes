@@ -1,0 +1,5 @@
+# Check out text files with CRLF line endings, regardless of each machine's core.autocrlf.
+* text=auto eol=crlf
+
+*.png binary
+*.jpg binary

@@ -1,23 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <IsPackable>false</IsPackable>
-    <RootNamespace>AoC.Tests</RootNamespace>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="xunit.v3" />
-    <PackageReference Include="xunit.runner.visualstudio" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../../src/AoC.Core/AoC.Core.csproj" />
-    <ProjectReference Include="../../src/AoC.Solutions/AoC.Solutions.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Using Include="Xunit" />
-    <Using Include="AoC.Core" />
-    <Using Include="AoC.Core.Parsing" />
-    <Using Include="AoC.Solutions.Days" />
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<IsPackable>false</IsPackable>
+		<RootNamespace>AoC.Tests</RootNamespace>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="xunit.v3" />
+		<PackageReference Include="xunit.runner.visualstudio" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../src/AoC.Core/AoC.Core.csproj" />
+		<ProjectReference Include="../../src/AoC.Solutions/AoC.Solutions.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Using Include="Xunit" />
+		<Using Include="AoC.Core" />
+		<Using Include="AoC.Core.Parsing" />
+		<Using Include="AoC.Solutions.Days" />
+	</ItemGroup>
 </Project>
