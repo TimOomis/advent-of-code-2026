@@ -3,31 +3,64 @@ namespace AoC.Solutions.Days;
 /// <summary>https://adventofcode.com/2026/day/4</summary>
 public sealed class Day04 : Solution
 {
-    public override string Title => "Perilous Pier";
+	public override string Title => "Perilous Pier";
 
-    private const string Colors = "roygbv";
+	private const string Colors = "roygbv";
 
-    public override object PartOne(PuzzleInput input)
-    {
-        var lines = input.Lines;
+	public override object PartOne(PuzzleInput input)
+	{
+		var lines = input.NonEmptyLines;
+		return lines.Select(CalculateLeastInstructions).Sum();
+	}
 
-        // You get input that consists of a faulty barcode.
-        // Which contains a pattern which implies how many instructions you need as MINIMUM to make a legible barcode.
-        // Barcode needs to contain only the characters in Colors.
-        // ? implies you can replace it with any.
-        // However, it must remain a pattern, i.e. ovyvo for o??v???y as you need to end up with y and v at the right spots.
+	public override object PartTwo(PuzzleInput input)
+	{
+		// Lucky me, could just re-use ╰(*°▽°*)╯
+		var line = string.Join("", input.NonEmptyLines);
+		return CalculateLeastInstructions(line);
+	}
 
-        return lines.Select(CalculateLeastInstructions).Sum();
-    }
+	private static int CalculateLeastInstructions(string line)
+	{
+		var desiredLength = line.Length;
 
-    public override object PartTwo(PuzzleInput input)
-    {
-        return Todo;
-    }
+		for (var patternLength = 1; patternLength < desiredLength; patternLength++)
+		{
+			if (FitsPattern(line, patternLength))
+			{
+				return patternLength;
+			}
+		}
 
-    private int CalculateLeastInstructions(string line)
-    {
-        // TODO.
-        return 0;
-    }
+		// Printing the whole barcode always works (and an empty line still needs one instruction).
+		return Math.Max(desiredLength, 1);
+	}
+
+	private static bool FitsPattern(string line, int patternLength)
+	{
+		for (var column = 0; column < patternLength; column++)
+		{
+			var expected = '?';
+
+			for (var i = column; i < line.Length; i += patternLength)
+			{
+				var color = line[i];
+				if (color == '?')
+				{
+					continue;
+				}
+
+				if (expected == '?')
+				{
+					expected = color;
+				}
+				else if (expected != color)
+				{
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
 }

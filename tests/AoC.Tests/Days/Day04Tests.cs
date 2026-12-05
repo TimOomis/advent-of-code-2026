@@ -7,11 +7,11 @@ namespace AoC.Tests.Days;
 public sealed class Day04Tests
 {
     private const string PartOneExpected = "16";
-    private const string PartTwoExpected = "";
 
     [Fact]
     public void PartOne_Example() => Example.Check<Day04>(1, PartOneExpected);
 
-    [Fact]
-    public void PartTwo_Example() => Example.Check<Day04>(2, PartTwoExpected);
+    [Theory]
+    [InlineData("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r", 16)]
+    public void PartTwo_Example(string input, int expected) => Example.Check<Day04>(2, expected.ToString(), input);
 }
